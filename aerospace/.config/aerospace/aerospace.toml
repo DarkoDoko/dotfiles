@@ -131,6 +131,10 @@ on-window-detected = [
         if = 'test %{app-bundle-id} = com.apple.mail',
         run = ['move-node-to-workspace 2'],
     },
+    {
+        if = 'test %{app-bundle-id} = ch.protonmail.desktop',
+        run = ['move-node-to-workspace 1'],
+    },
  
     # Media and Other
     {
@@ -144,6 +148,10 @@ on-window-detected = [
     {
         if = 'test %{app-bundle-id} = com.anthropic.claudefordesktop',
         run = ['move-node-to-workspace 8'],
+    },
+    {
+        if = 'test %{app-bundle-id} = me.proton.pass.electron',
+        run = ['move-node-to-workspace 9'],
     },
     {
         if = 'test %{app-bundle-id} = com.apple.finder',
