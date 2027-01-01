@@ -54,6 +54,11 @@ on-focus-changed = ['move-mouse window-lazy-center', 'exec-and-forget sketchybar
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = false
 
+# Treat macOS native tabs (Ghostty, Finder, ...) as one window instead of one window per tab
+# Experimental, requires AeroSpace restart (reload-config is not enough)
+# See: https://github.com/nikitabobko/AeroSpace/issues/68
+experimental-native-tabs = true
+
 exec-on-workspace-change = ['/bin/bash', '-c', 
     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
 ]
