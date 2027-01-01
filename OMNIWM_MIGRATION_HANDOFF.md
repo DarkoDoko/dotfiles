@@ -1,6 +1,6 @@
 # OmniWM migration handoff
 
-- Updated: 2027-01-01 (revision 2 — supersedes the earlier 2027-01-01 handoff)
+- Updated: 2027-01-01 (revision 3 — supersedes the earlier 2027-01-01 handoffs)
 - Repository: `DarkoDoko/dotfiles`
 - Handoff branch: `vibe/omniwm-handoff-c1ce8c`
 
@@ -18,13 +18,14 @@ Since revision 1 of this handoff, the following are done and verified in `~/.con
 - Workspace display labels are set — the user's own labels, which also reordered the workspace purposes (see the authoritative table below).
 - Float rules exist for Proton Pass and System Settings.
 - The app-to-workspace grouping was remapped to the new label order and confirmed by the user.
+- All app-assignment rules are now in place (added by direct edit of `settings.luau`, matching the GUI's format) and confirmed effective — OmniWM hot-reloads the file on change, no restart needed.
 
 ## Current state (verified on the machine)
 
 - macOS 27.3 (build 26C62); OmniWM 0.9.7 (`com.barut.OmniWM`), installed and running.
 - AeroSpace has been quit and disabled from Start at Login.
 - macOS `Displays have separate Spaces` is enabled.
-- OmniWM config lives in `~/.config/omniwm/`: `settings.luau` (written by the Settings GUI — hand edits may be overwritten by later GUI saves) and `omniwm-config.d.luau` (type/schema reference). The user applies changes through the GUI.
+- OmniWM config lives in `~/.config/omniwm/`: `settings.luau` (now hand-maintained as well as GUI-edited — GUI saves can overwrite hand edits, so re-verify the file after any GUI session) and `omniwm-config.d.luau` (type/schema reference). OmniWM hot-reloads `settings.luau` on change (confirmed).
 - The Welcome preset and the original default bindings were not recorded before customization.
 
 ## Workspaces (current, user-defined — authoritative)
@@ -58,12 +59,12 @@ Still to verify by daily use: that the new chords don't clash with app-specific 
 Bundle IDs come from the existing `aerospace/.config/aerospace/aerospace.toml`, mapped to the user's current workspace order:
 
 - `1` Coms: Apple Mail (`com.apple.mail`), Proton Mail (`ch.protonmail.desktop`), Calendar (`com.apple.iCal`), Slack (`com.tinyspeck.slackmacgap`), Teams (`com.microsoft.teams2`).
-- `2` Terminal: Ghostty (`com.mitchellh.ghostty`), iTerm2 (`com.googlecode.iterm2`), Supacode (`app.supabit.supacode`).
+- `2` Terminal: Ghostty (`com.mitchellh.ghostty`), iTerm2 (`com.googlecode.iterm2`). (Supacode was dropped — the user no longer uses it.)
 - `3` Dev: IntelliJ (`com.jetbrains.intellij`), Sublime Text (`com.sublimetext.4`), Fork (`com.DanPristupov.Fork`), Docker Desktop (`com.electron.dockerdesktop`), Claude for Desktop (`com.anthropic.claudefordesktop`).
-- `4` Browser: Firefox (`org.mozilla.firefox`), Brave (`com.brave.Browser`).
+- `4` Browser: Firefox (`org.mozilla.firefox`), Brave (`com.brave.Browser`), Safari (`com.apple.Safari`, added by the user).
 - `5` Media: Music (`com.apple.Music`), Luki (`com.lukilabs.lukiapp`).
 
-No workspace-assignment rules have been added yet — this is the next step.
+All assignment rules above are in place in `settings.luau` and confirmed effective. Every rule carries `assignToWorkspaceForAllWindows = true`, so new windows of already-running apps also follow their rule.
 
 Special cases — decided:
 
@@ -75,14 +76,12 @@ Special cases — decided:
 
 ## Next actions
 
-1. Add the first assignment rule: Ghostty → workspace `2`, via **Settings → App Rules → New Rule from Focused Window**, with **Apply to every new matching window** enabled.
-2. Test: `Option+2` switching, new Ghostty windows landing on `2`, `Option+Shift+2` moving windows, `Option+Arrow` word movement, `Option+Shift+Arrow` word selection, `Cmd+Shift+Arrow` line selection.
-3. Add the remaining assignment rules incrementally (grouping above), always with **Apply to every new matching window** — without it, later windows of an already-running app may open on the current workspace instead of the rule's workspace.
-4. Move already-open windows manually with `Option+Shift+1`–`5`; editing a rule does not reorganize existing windows retroactively.
-5. Soak test: multiple windows per app, app relaunches, reboot, sleep/wake, native fullscreen, Secure Input, secondary-display connection/disconnection.
-6. Only after a successful soak test: enable OmniWM Start at Login and decide whether Sketchybar should be retired.
+1. Move already-open windows to their workspaces manually with `Option+Shift+1`–`5` — rules only apply to new windows, not existing ones.
+2. Soak test in daily use: multiple windows per app, app relaunches, reboot, sleep/wake, native fullscreen, Secure Input (password fields), secondary-display connection/disconnection, and that the new focus/move chords (`Ctrl+Option+Arrow`, `Ctrl+Cmd+Arrow`) don't clash with app-specific shortcuts.
+3. Only after a successful soak test: enable OmniWM Start at Login and decide whether Sketchybar should be retired.
+4. Then do the dotfiles work below (Stow package, Brewfile, README).
 
-When adding rules via the GUI, note what gets written to `settings.luau` — in particular whether `assignToWorkspace` stores the workspace name or its UUID. This matters when the config is version-controlled later.
+Verified format note: `assignToWorkspace` stores the workspace **name** (e.g. `"2"`), not its UUID. Rules added by direct edit must match the GUI's format exactly.
 
 ## Dotfiles work after validation
 
