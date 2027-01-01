@@ -51,5 +51,6 @@ brew "felixkratz/formulae/sketchybar"   # needs: brew services start felixkratz/
 cask "ghostty"
 cask "docker-desktop"             # cask renamed from "docker"; the "docker" FORMULA is CLI-only
 cask "nikitabobko/tap/aerospace"  # needs Accessibility permission on first launch
+cask "omniwm"                     # needs Accessibility permission on first launch; aerospace kept for rollback during the migration
 cask "font-hack-nerd-font"        # quarantine flag must be cleared — see README gotchas
 cask "font-sketchybar-app-font"   # same

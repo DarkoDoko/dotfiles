@@ -4,7 +4,7 @@ Personal machine config, managed with [GNU Stow](https://www.gnu.org/software/st
 Each top-level directory is a "package" whose contents mirror `$HOME` — stowing
 a package symlinks its files into place.
 
-Packages: `aerospace`, `ghostty`, `git`, `nvim`, `sketchybar`, `ssh`, `starship`, `zsh`.
+Packages: `aerospace`, `ghostty`, `git`, `nvim`, `omniwm`, `sketchybar`, `ssh`, `starship`, `zsh`.
 
 ## Bootstrap on a new machine
 
@@ -38,7 +38,7 @@ brew bundle --file=~/dev/dotfiles/Brewfile
 xattr -d com.apple.quarantine ~/Library/Fonts/HackNerdFont*.ttf ~/Library/Fonts/sketchybar-app-font.ttf
 
 brew services start felixkratz/formulae/sketchybar
-open -a AeroSpace   # first launch; grant Accessibility permission when macOS prompts
+open -a OmniWM   # first launch; grant Accessibility permission when macOS prompts
 
 # 6. Language runtimes the zshrc has lazy-load wiring for (Java via SDKMAN,
 #    Node via nvm). Both installers detect the existing SDKMAN_DIR/NVM_DIR
