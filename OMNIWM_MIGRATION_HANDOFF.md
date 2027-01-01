@@ -1,93 +1,88 @@
 # OmniWM migration handoff
 
-- Updated: 2027-01-01
+- Updated: 2027-01-01 (revision 2 — supersedes the earlier 2027-01-01 handoff)
 - Repository: `DarkoDoko/dotfiles`
 - Handoff branch: `vibe/omniwm-handoff-c1ce8c`
 
 ## Read this first
 
-Continue the AeroSpace-to-OmniWM migration from the current state below. Do not repeat installation or first-launch steps unless inspection shows they were not completed.
+Continue the AeroSpace-to-OmniWM migration from the current state below. Do not repeat completed steps.
 
 The user likes OmniWM's out-of-the-box appearance and wants to keep its default UI rather than recreate the old AeroSpace + Sketchybar combination. The user is not attached to the old workspace layout and is open to OmniWM's Niri and Dwindle workflow strategies.
 
 No OmniWM configuration has been added to these dotfiles yet. This handoff is currently the only repository change for the migration.
 
-## Current state reported by the user
+Since revision 1 of this handoff, the following are done and verified in `~/.config/omniwm/settings.luau`:
 
-- The Mac is on the latest macOS and OmniWM is installed and running.
-- The existing dotfiles were committed to GitHub before migration work began.
+- The `Option+Arrow` conflict with macOS text editing is resolved (new bindings applied).
+- Workspace display labels are set — the user's own labels, which also reordered the workspace purposes (see the authoritative table below).
+- Float rules exist for Proton Pass and System Settings.
+- The app-to-workspace grouping was remapped to the new label order and confirmed by the user.
+
+## Current state (verified on the machine)
+
+- macOS 27.3 (build 26C62); OmniWM 0.9.7 (`com.barut.OmniWM`), installed and running.
 - AeroSpace has been quit and disabled from Start at Login.
 - macOS `Displays have separate Spaces` is enabled.
-- OmniWM's default workspace bar, borders, animations, and general UI were described as "amazing" and "nice, sleek".
-- The user wants five app-grouped workspaces with keyboard switching.
-- A shortcut conflict has been noticed, but the user has not confirmed that a fix has been applied.
-- Exact macOS version, OmniWM version, Welcome preset, and current customized bindings have not been recorded.
+- OmniWM config lives in `~/.config/omniwm/`: `settings.luau` (written by the Settings GUI — hand edits may be overwritten by later GUI saves) and `omniwm-config.d.luau` (type/schema reference). The user applies changes through the GUI.
+- The Welcome preset and the original default bindings were not recorded before customization.
 
-Do not assume that recommended but unconfirmed changes have already been made.
+## Workspaces (current, user-defined — authoritative)
 
-## Agreed direction
-
-Use five numeric workspace names so the default number-key shortcuts work. Use display labels for the human-readable names.
+Numeric names drive the number-key shortcuts; `displayName` is only the UI label. Layout is Niri on all five. Workspaces `6`–`7` sit on the secondary display with default emoji labels and can be ignored initially.
 
 | Workspace name | Display label | Purpose | Switch | Move focused window |
 | --- | --- | --- | --- | --- |
-| `1` | Terminal | Terminals | `Option+1` | `Option+Shift+1` |
-| `2` | Browser | Web browsers | `Option+2` | `Option+Shift+2` |
+| `1` | Coms | Mail and communication | `Option+1` | `Option+Shift+1` |
+| `2` | Terminal | Terminals | `Option+2` | `Option+Shift+2` |
 | `3` | Dev | Development tools | `Option+3` | `Option+Shift+3` |
-| `4` | Comms | Mail and communication | `Option+4` | `Option+Shift+4` |
+| `4` | Browser | Web browsers | `Option+4` | `Option+Shift+4` |
 | `5` | Media | Media and related apps | `Option+5` | `Option+Shift+5` |
 
-Keep the functional workspace `name` numeric. The numeric name drives ordering and number-key targets; `displayName` is only the label shown in the UI. Internal workspace IDs are UUIDs and should be left alone when editing through Settings.
+Note: revision 1 of this handoff had `1`=Terminal, `2`=Browser, `4`=Comms. The user relabeled and reordered the workspaces themselves; the table above is authoritative. Internal workspace IDs are UUIDs (visible in `settings.luau`) — leave them alone.
 
-Start with Niri on all five workspaces. Niri provides scrolling columns; Dwindle provides automatic binary splits. Layout is selectable per workspace and is independent of app grouping. `Option+Shift+L` toggles the active workspace layout by default. Experiment with Dwindle only after the basic workspace flow works.
+## Keyboard bindings (conflict resolved)
 
-OmniWM's defaults include nine workspaces. Workspaces `6`–`9` can be ignored initially; default `6` and `7` are assigned to the secondary display.
+The default `Option+Arrow` / `Option+Shift+Arrow` conflict with macOS text editing was resolved by rebinding OmniWM globally in **Settings → Shortcuts**. Applied and verified in `settings.luau`:
 
-## Proposed app grouping
+- Focus Left / Right / Up / Down: `Ctrl+Option+Arrow`
+- Move Left / Right / Up / Down: `Ctrl+Cmd+Arrow`
+- Workspace switching `Option+1`–`Option+5` and window moving `Option+Shift+1`–`Option+Shift+5` are unchanged.
+- `Option+Arrow` word movement, `Option+Shift+Arrow` word selection, and `Cmd+Shift+Arrow` line selection are left to macOS.
+- Pre-existing Niri defaults also bind `Ctrl+Option+1`–`9` to column focus (`focusColumn.0`–`8`) — these are Niri columns, not workspaces.
 
-These bundle IDs come from the existing `aerospace/.config/aerospace/aerospace.toml`.
+Still to verify by daily use: that the new chords don't clash with app-specific shortcuts.
 
-- `1` Terminal: Ghostty (`com.mitchellh.ghostty`), iTerm2 (`com.googlecode.iterm2`), Supacode (`app.supabit.supacode`).
-- `2` Browser: Firefox (`org.mozilla.firefox`), Brave (`com.brave.Browser`).
+## App grouping (confirmed by the user)
+
+Bundle IDs come from the existing `aerospace/.config/aerospace/aerospace.toml`, mapped to the user's current workspace order:
+
+- `1` Coms: Apple Mail (`com.apple.mail`), Proton Mail (`ch.protonmail.desktop`), Calendar (`com.apple.iCal`), Slack (`com.tinyspeck.slackmacgap`), Teams (`com.microsoft.teams2`).
+- `2` Terminal: Ghostty (`com.mitchellh.ghostty`), iTerm2 (`com.googlecode.iterm2`), Supacode (`app.supabit.supacode`).
 - `3` Dev: IntelliJ (`com.jetbrains.intellij`), Sublime Text (`com.sublimetext.4`), Fork (`com.DanPristupov.Fork`), Docker Desktop (`com.electron.dockerdesktop`), Claude for Desktop (`com.anthropic.claudefordesktop`).
-- `4` Comms: Apple Mail (`com.apple.mail`), Proton Mail (`ch.protonmail.desktop`), Calendar (`com.apple.iCal`), Slack (`com.tinyspeck.slackmacgap`), Teams (`com.microsoft.teams2`).
-- `5` Media: Music (`com.apple.Music`), Luki (`com.lukilabs.lukiapp`). Finder (`com.apple.finder`) is optional and can remain unassigned initially.
+- `4` Browser: Firefox (`org.mozilla.firefox`), Brave (`com.brave.Browser`).
+- `5` Media: Music (`com.apple.Music`), Luki (`com.lukilabs.lukiapp`).
 
-Special cases still needing a decision:
+No workspace-assignment rules have been added yet — this is the next step.
 
-- System Settings (`com.apple.systempreferences`) and Picture in Picture should probably float.
-- Proton Pass (`me.proton.pass.electron`) can be floating, unassigned, or assigned to a scratchpad.
-- Apps without rules can remain unassigned so they open on the current workspace.
+Special cases — decided:
 
-## Unresolved keyboard conflict
-
-OmniWM's defaults conflict with macOS text editing:
-
-- `Option+Arrow` is OmniWM focus navigation, but macOS normally uses it for word movement.
-- `Option+Shift+Arrow` is OmniWM window movement, but macOS normally uses it for word selection.
-- `Cmd+Shift+Arrow` line selection is not an OmniWM default and should remain available.
-
-Recommended resolution: rebind OmniWM globally in **Settings → Shortcuts**, leaving text-editing chords to macOS.
-
-- Focus Left / Right / Up / Down: try `Ctrl+Option+Arrow`.
-- Move Left / Right / Up / Down: try `Ctrl+Cmd+Arrow`.
-- If OmniWM reports a conflict, choose another free chord or clear the conflicting assignment.
-- Keep `Option+1`–`Option+5` for workspace switching.
-
-An alternative is **App Rules → Pass keys to app** for `Option+Arrow` and `Option+Shift+Arrow`, but that must be repeated per app and disables those OmniWM navigation chords in the affected app. The user has not chosen or confirmed either approach yet.
+- Finder (`com.apple.finder`): unassigned, no rule. It opens on the current workspace and tiles; revisit only if that annoys the user.
+- Proton Pass (`me.proton.pass.electron`): floating rule added and verified. A scratchpad was considered and deferred.
+- System Settings (`com.apple.systempreferences`): floating rule added and verified.
+- Picture in Picture: skipped for now — the user rarely uses PiP. If wanted later, create the rule from a focused PiP window, since PiP has no stable bundle ID.
+- Apps without rules remain unassigned and open on the current workspace.
 
 ## Next actions
 
-1. Inspect the current machine state and confirm which OmniWM bindings are actually active.
-2. Resolve the Option+Arrow conflict with the user; do not silently choose a new modifier scheme.
-3. In **Settings → Workspaces**, keep names `1`–`5`, add the five display labels, and leave the layout as Niri.
-4. Add one app rule first: Ghostty to workspace `1`. Use **More → App Rules → New Rule from Focused Window** and enable **Apply to every new matching window**.
-5. Test `Option+1`, `Option+Shift+1`, normal Option+Arrow text movement, Option+Shift+Arrow text selection, and Cmd+Shift+Arrow line selection.
-6. Add the remaining app rules incrementally. Without **Apply to every new matching window**, later windows from an already-running app may open on the current workspace instead of the rule's workspace.
-7. Move already-open windows manually with `Option+Shift+1` through `Option+Shift+5`, or explicitly apply rules; editing a rule does not necessarily reorganize every existing window.
-8. Decide the Finder, Proton Pass, System Settings, and Picture in Picture behavior.
-9. Test multiple windows per app, app relaunches, reboot, sleep/wake, native fullscreen, Secure Input, and secondary-display connection/disconnection.
-10. Only after a successful soak test, enable OmniWM Start at Login and decide whether Sketchybar should be retired.
+1. Add the first assignment rule: Ghostty → workspace `2`, via **Settings → App Rules → New Rule from Focused Window**, with **Apply to every new matching window** enabled.
+2. Test: `Option+2` switching, new Ghostty windows landing on `2`, `Option+Shift+2` moving windows, `Option+Arrow` word movement, `Option+Shift+Arrow` word selection, `Cmd+Shift+Arrow` line selection.
+3. Add the remaining assignment rules incrementally (grouping above), always with **Apply to every new matching window** — without it, later windows of an already-running app may open on the current workspace instead of the rule's workspace.
+4. Move already-open windows manually with `Option+Shift+1`–`5`; editing a rule does not reorganize existing windows retroactively.
+5. Soak test: multiple windows per app, app relaunches, reboot, sleep/wake, native fullscreen, Secure Input, secondary-display connection/disconnection.
+6. Only after a successful soak test: enable OmniWM Start at Login and decide whether Sketchybar should be retired.
+
+When adding rules via the GUI, note what gets written to `settings.luau` — in particular whether `assignToWorkspace` stores the workspace name or its UUID. This matters when the config is version-controlled later.
 
 ## Dotfiles work after validation
 
@@ -95,7 +90,7 @@ The repo uses GNU Stow. `.stowrc` contains `--target=~`, and each top-level dire
 
 When the configuration is stable:
 
-- Add an `omniwm` Stow package containing `.config/omniwm/settings.luau` and optional `init.luau` or shell files.
+- Add an `omniwm` Stow package containing `.config/omniwm/settings.luau` (and optionally `omniwm-config.d.luau`, `init.luau` or shell files).
 - Add `cask "omniwm"` to `Brewfile`.
 - Eventually remove `cask "nikitabobko/tap/aerospace"` and `tap "nikitabobko/tap"` if nothing else uses them.
 - Update the README package list and bootstrap command that currently runs `open -a AeroSpace`.
