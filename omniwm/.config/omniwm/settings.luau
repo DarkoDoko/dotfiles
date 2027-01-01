@@ -1529,7 +1529,7 @@ local settings: OmniWMSettings = {
                 type = "main",
             },
             name = "2",
-            displayName = "Terminal",
+            displayName = "Term",
         },
         {
             id = "BEB842B5-E894-4791-9FD1-397C3CDD3538",
